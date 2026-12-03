@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f6f5f0">
+    <title>Little Nudge — Todo Suggestions</title>
+    <link id="favicon" rel="icon" type="image/svg+xml">
+    <link rel="stylesheet" href="styles.css">
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <main class="shell">
+      <header class="page-header">
+        <p class="eyebrow">A little momentum, whenever you need it</p>
+        <h1>Little Nudge</h1>
+        <p class="intro">Keep your todos close. Let a random one pick your next step.</p>
+      </header>
+
+      <section class="suggestion-card" aria-labelledby="suggestion-heading">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Your next small step</p>
+            <h2 id="suggestion-heading">A gentle nudge</h2>
+          </div>
+          <span class="sparkle" aria-hidden="true">✳</span>
+        </div>
+        <p id="suggestion-output" class="suggestion-output" aria-live="polite">
+          Add a todo, then let chance choose one for you.
+        </p>
+        <button id="suggest-button" class="button button-primary" type="button">Suggest a todo</button>
+      </section>
+
+      <section class="timer-card" aria-labelledby="timer-heading">
+        <div class="timer-copy">
+          <h2 id="timer-heading">Nudges on a timer</h2>
+          <p>Show a random active todo automatically after a surprise interval.</p>
+        </div>
+        <div class="timer-controls">
+          <form id="timer-form" class="timer-form">
+            <label>
+              Every
+              <input id="minimum-minutes" name="minimum" type="number" min="1" step="1" required>
+              <span>to</span>
+              <input id="maximum-minutes" name="maximum" type="number" min="1" step="1" required>
+              minutes
+            </label>
+            <button class="button button-secondary" type="submit">Save range</button>
+          </form>
+          <button id="notification-button" class="button button-secondary notification-button" type="button" aria-pressed="false">
+            Enable notifications
+          </button>
+        </div>
+        <p class="notification-help">Notifications appear only while this page is in the background.</p>
+        <p id="timer-status" class="timer-status" aria-live="polite"></p>
+      </section>
+
+      <section class="todo-card" aria-labelledby="todo-heading">
+        <div class="section-heading todo-heading">
+          <div>
+            <p class="eyebrow">Make room for what matters</p>
+            <h2 id="todo-heading">Your list <span id="todo-count" class="count"></span></h2>
+          </div>
+        </div>
+        <form id="add-form" class="add-form">
+          <label class="sr-only" for="new-todo">New todo</label>
+          <input id="new-todo" name="todo" type="text" maxlength="240" placeholder="What would you like to do?" required>
+          <button class="button button-primary" type="submit">Add todo</button>
+        </form>
+        <ul id="todo-list" class="todo-list" aria-label="Todos"></ul>
+        <p id="empty-list" class="empty-list">Nothing on your list yet. Add one small thing to get started.</p>
+      </section>
+
+      <p id="app-status" class="app-status" role="status" aria-live="polite"></p>
+      <footer>Everything stays in this browser. No account, no network, just you and your list.</footer>
+    </main>
+  </body>
+</html>
